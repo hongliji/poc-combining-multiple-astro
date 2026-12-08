@@ -1,0 +1,65 @@
+{
+  "slug": "quiz-04",
+  "title": "龍騰英語高一上學期第七課字彙練習，(Set 04)",
+  "heading": "龍騰英語高一上學期第七課字彙練習，(Set 04)",
+  "subtitle": "英語字彙填充題練習",
+  "footerText": "多作答、多練習，讓課文用到的英語單字加深印象。",
+  "questions": [
+  {
+    "id": 22,
+    "clue": "o________s",
+    "answer": "overseas",
+    "sentenceBefore": "The company is expanding its ",
+    "sentenceAfter": " market by opening new branches in Southeast Asia.",
+    "hint": "形容詞「海外的」，置於名詞 market 之前作定語。"
+  },
+  {
+    "id": 23,
+    "clue": "d________n",
+    "answer": "determination",
+    "sentenceBefore": "Her strong ",
+    "sentenceAfter": " helped her finish the marathon despite leg cramps in the final kilometers.",
+    "hint": "名詞「決心、毅力」，受所有格 Her 與形容詞 strong 修飾。"
+  },
+  {
+    "id": 24,
+    "clue": "d________e",
+    "answer": "determine",
+    "sentenceBefore": "Test scores alone do not ",
+    "sentenceAfter": " whether a student will succeed in university or future careers.",
+    "hint": "動詞「決定、判定」，助動詞 do not 之後用原形動詞。"
+  },
+  {
+    "id": 25,
+    "clue": "f________h",
+    "answer": "faith",
+    "sentenceBefore": "Having ",
+    "sentenceAfter": " in your own abilities makes it easier to stay calm when facing tough challenges.",
+    "hint": "名詞「信心、信任」，作 Having 的受詞，常搭配 have faith in...。"
+  },
+  {
+    "id": 26,
+    "clue": "f________l",
+    "answer": "faithful",
+    "sentenceBefore": "He has remained ",
+    "sentenceAfter": " to his promise to volunteer at the local library every Saturday.",
+    "hint": "形容詞「忠實的、守信的」，常用搭配為 be faithful to...。"
+  },
+  {
+    "id": 27,
+    "clue": "p________e",
+    "answer": "pursue",
+    "sentenceBefore": "After graduation, she plans to ",
+    "sentenceAfter": " a career in environmental science and policy.",
+    "hint": "動詞「追求、從事」，不定詞 to 之後用原形動詞，搭配 pursue a career。"
+  },
+  {
+    "id": 28,
+    "clue": "p________t",
+    "answer": "pursuit",
+    "sentenceBefore": "The ",
+    "sentenceAfter": " of excellence requires consistent practice rather than last-minute cramming.",
+    "hint": "名詞「追求」，作主詞，搭配 the pursuit of + 名詞。"
+  }
+ ]
+}

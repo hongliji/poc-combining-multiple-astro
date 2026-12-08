@@ -1,0 +1,28 @@
+{
+  "name": "yoyo-study-games-combined",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Combined Astro study website featuring Topic 01 (Vocabulary Fill-in Quizzes) and Topic 02 (Multiple-Choice Reading Comprehension Quizzes) with a unified visual theme.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "validate:data": "node scripts/validate-quizzes.mjs",
+    "check": "npm run validate:data && astro check",
+    "ci": "npm run check && npm run build"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^7.4.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0"
+  }
+}

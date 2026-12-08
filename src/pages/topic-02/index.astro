@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../../layouts/HubLayout.astro';
+
+const quizzes = (await getCollection('topic02Quizzes')).sort((a, b) =>
+  a.id.localeCompare(b.id, undefined, { numeric: true })
+);
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const totalQuestions = quizzes.reduce((sum, entry) => sum + entry.data.questions.length, 0);
+---
+
+<HubLayout
+  title="Interactive Reading Comprehension Quizzes"
+  heading="Multi-Choice Quiz Library"
+  subtitle="Uniform interactive quizzes generated automatically from JSON data files"
+  description="Browse and practice interactive multiple-choice reading comprehension quizzes generated from structured JSON data files."
+  footerText="Built with Astro • Add a new JSON file in src/data/topic-02/quizzes/ to publish another quiz"
+  backHref={base}
+  backLabel="返回學習總覽 / Back to Home"
+  iconClass="fa-solid fa-book-open"
+>
+  <div
+    slot="header-right"
+    class="flex items-center gap-4 bg-indigo-700/60 px-4 py-2 rounded-xl backdrop-blur-sm border border-indigo-500/30"
+  >
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">Quizzes</div>
+      <div class="text-lg font-bold leading-tight">{quizzes.length}</div>
+    </div>
+    <div class="w-px h-7 bg-indigo-400/40" aria-hidden="true"></div>
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">Questions</div>
+      <div class="text-lg font-bold leading-tight">{totalQuestions}</div>
+    </div>
+  </div>
+
+  <!-- Overview Banner -->
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="font-semibold text-slate-900 text-lg flex items-center gap-2">
+        <i class="fa-solid fa-layer-group text-indigo-500"></i> Available Quizzes
+      </h2>
+      <p class="text-sm text-slate-600 mt-1">
+        Select a quiz below to read the passage, answer multiple-choice questions with optional hints,
+        and receive an instant score summary with explanations.
+      </p>
+    </div>
+    <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-semibold shrink-0">
+      {quizzes.length} {quizzes.length === 1 ? 'Quiz' : 'Quizzes'}
+    </span>
+  </div>
+
+  <!-- Quiz Cards Grid -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-6" aria-label="Quiz Catalog">
+    {
+      quizzes.map((entry) => {
+        const uniqueSkills = Array.from(
+          new Set(entry.data.questions.map((question) => question.skill))
+        );
+
+        return (
+          <a
+            href={`${base}topic-02/quizzes/${entry.id}/`}
+            class="group flex flex-col bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-400 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold uppercase">
+                {entry.id}
+              </span>
+              <span class="text-xs font-medium text-slate-500">
+                {entry.data.level}
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition">
+              {entry.data.title}
+            </h3>
+            <p class="text-sm text-slate-600 mt-1.5 flex-grow">
+              {entry.data.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5 mt-4" aria-label="Skills covered">
+              {uniqueSkills.map((skill) => (
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold">
+              <span class="text-slate-500">
+                {entry.data.questions.length} {entry.data.questions.length === 1 ? 'Question' : 'Questions'}
+              </span>
+              <span class="text-indigo-600 flex items-center gap-1.5">
+                <span>Start Quiz</span>
+                <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </span>
+            </div>
+          </a>
+        );
+      })
+    }
+  </section>
+</HubLayout>

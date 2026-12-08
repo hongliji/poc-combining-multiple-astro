@@ -1,0 +1,158 @@
+{
+  "title": "Animal Sleeping Habits",
+  "headerTitle": "Reading Comprehension Quiz",
+  "subtitle": "Topic: Amazing Animal Sleeping Habits (High School English)",
+  "level": "High School English",
+  "description": "Explore how giraffes, sea otters, dolphins, and Alpine swifts evolved remarkable sleeping habits to stay safe from predators in the wild.",
+  "footerText": "High School English Reading Comprehension • Self-Contained Interactive Practice",
+  "passage": {
+    "badge": "Reading Text",
+    "title": "How Do Animals Sleep in the Wild?",
+    "paragraphs": [
+      "You may know that brown bears hibernate and that goldfish sleep without closing their eyes, but have you ever wondered how other animals sleep? You might be surprised when you read some of the following amazing facts about animals’ sleeping habits.",
+      "Unlike most mammals, giraffes sleep very little. In fact, it is reported that some giraffes sleep only thirty minutes a day on average. When a giraffe sleeps, it curls its long neck and lays its head on its hip. However, there are often predators around, and a giraffe can’t stand up from this position very quickly. Therefore, a giraffe never naps for too long.",
+      "Sea otters, one of the world’s cutest animals, perhaps have the cutest sleeping position. Groups of sea otters float on their backs and hold hands while they are sleeping! They can rest on the land, but they are much safer in the water. To avoid floating away, they lock their little paws together and hold on to each other.",
+      "Dolphins have one of the most amazing sleeping secrets: only half their brain is asleep at a time! One of the reasons for this is that they must swim to the surface once every twenty minutes to breathe. They also have to look out for sharks and other predators. When one half of their brain goes to sleep, the other half stays awake to help them swim, breathe, and be on the lookout for danger.",
+      "Some migratory birds have yet another impressive way of sleeping: they sleep up in the sky! For example, Alpine swifts have to keep flying for a long time over a great distance during their journeys to and from Africa. Along the way, they eat insects in the air and take little naps while in flight. This habit can save their lives since they may be caught by wild animals if they land. According to studies, these amazing little birds may be able to stay in the air for up to two hundred days without needing to land and get some sleep.",
+      "The sleeping habits of the giraffe, sea otter, dolphin, and Alpine swift may seem quite amazing. Yet these are just four examples. The wide variety of sleeping habits in the animal kingdom shows how different creatures have different ways of avoiding danger. As you can see, each animal is an expert at surviving in the wild."
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "skill": "Main Idea",
+      "question": "What is the main idea of the entire passage?",
+      "options": [
+        "Mammals require much less sleep than birds and marine animals.",
+        "Animals have developed diverse sleeping habits to protect themselves and survive in the wild.",
+        "Scientists have only recently discovered why brown bears hibernate in winter.",
+        "Sleeping in groups is the safest strategy for all wild animals."
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Look at the final paragraph, which summarizes why the four animals sleep in such unusual ways.",
+        "zh": "提示：請閱讀最後一段的總結，看看動物多樣化的睡眠習慣主要是為了什麼目的。"
+      },
+      "explanation": "The concluding paragraph states that the wide variety of sleeping habits shows how different creatures avoid danger and survive in the wild."
+    },
+    {
+      "id": 2,
+      "skill": "Cause & Effect",
+      "question": "Why do giraffes avoid taking long naps?",
+      "options": [
+        "Their long necks become painful if curled for more than thirty minutes.",
+        "They need to spend almost the entire day searching for food.",
+        "They cannot get up quickly from their sleeping position when predators are nearby.",
+        "Other giraffes wake them up to keep watch over the herd."
+      ],
+      "correctIndex": 2,
+      "hint": {
+        "en": "Check Paragraph 2 to see what happens when a giraffe lays its head on its hip.",
+        "zh": "提示：請參考第二段，找出長頸鹿把頭靠在臀部睡覺時面臨什麼樣的危險。"
+      },
+      "explanation": "According to Paragraph 2, predators are often around and a giraffe cannot stand up from its curled sleeping position very quickly, so it never naps for too long."
+    },
+    {
+      "id": 3,
+      "skill": "Specific Detail",
+      "question": "How do sea otters prevent themselves from drifting apart while sleeping in the ocean?",
+      "options": [
+        "They wrap strands of seaweed around their bodies like blankets.",
+        "They sleep on the shore whenever the water becomes rough.",
+        "They lock their paws together and hold hands while floating on their backs.",
+        "One otter stays awake to guide the rest of the group."
+      ],
+      "correctIndex": 2,
+      "hint": {
+        "en": "Read Paragraph 3 carefully to find out how groups of sea otters stay together on the water.",
+        "zh": "提示：請閱讀第三段，找出海獺在水中仰躺睡覺時如何避免漂走。"
+      },
+      "explanation": "Paragraph 3 explains that groups of sea otters float on their backs, lock their little paws together, and hold hands to avoid floating away."
+    },
+    {
+      "id": 4,
+      "skill": "Specific Detail",
+      "question": "Which of the following is NOT mentioned as a task performed by the awake half of a dolphin's brain?",
+      "options": [
+        "Swimming through the water",
+        "Coming up to the surface to breathe",
+        "Hunting for fish in the dark",
+        "Watching out for sharks and predators"
+      ],
+      "correctIndex": 2,
+      "hint": {
+        "en": "Check the last sentence of Paragraph 4 for the three specific functions listed.",
+        "zh": "提示：請核對第四段最後一句，看看海豚清醒的半邊大腦負責哪三項工作，哪一項並未提及。"
+      },
+      "explanation": "Paragraph 4 explicitly lists swimming, breathing at the surface every 20 minutes, and looking out for danger—hunting for fish is not mentioned."
+    },
+    {
+      "id": 5,
+      "skill": "Specific Detail",
+      "question": "How long can Alpine swifts reportedly stay in the air without landing to sleep?",
+      "options": [
+        "Up to twenty days",
+        "Up to thirty days",
+        "Up to one hundred days",
+        "Up to two hundred days"
+      ],
+      "correctIndex": 3,
+      "hint": {
+        "en": "Look near the end of Paragraph 5 for the number of days mentioned in scientific studies.",
+        "zh": "提示：請查看第五段倒數幾句中科學研究提到的天數。"
+      },
+      "explanation": "Paragraph 5 notes that according to studies, Alpine swifts may stay in the air for up to two hundred days without needing to land and get some sleep."
+    },
+    {
+      "id": 6,
+      "skill": "Inference",
+      "question": "What can be inferred about Alpine swifts if they decide to land on the ground during their migration to Africa?",
+      "options": [
+        "They would be unable to find insects to eat on the ground.",
+        "They would face a much higher risk of being caught by wild predators.",
+        "They would immediately enter a state of deep hibernation.",
+        "They would lose their ability to fly long distances afterward."
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Read the sentence in Paragraph 5 explaining why sleeping in flight 'can save their lives.'",
+        "zh": "提示：請看第五段中說明為什麼在飛行中打盹「可以救牠們一命」的那句話。"
+      },
+      "explanation": "Paragraph 5 states that sleeping in flight can save their lives because 'they may be caught by wild animals if they land,' implying the ground is dangerous for them."
+    },
+    {
+      "id": 7,
+      "skill": "Vocabulary in Context",
+      "question": "In Paragraph 4, the phrase 'on the lookout for' is closest in meaning to ________.",
+      "options": [
+        "watching carefully for",
+        "running away from",
+        "making noise toward",
+        "hiding underneath"
+      ],
+      "correctIndex": 0,
+      "hint": {
+        "en": "Think about what the awake half of a dolphin's brain must do regarding sharks and other predators.",
+        "zh": "提示：想一想海豚清醒的那半邊大腦面對鯊魚和其他掠食者時必須保持什麼樣的狀態。"
+      },
+      "explanation": "Being 'on the lookout for danger' means staying alert and watching carefully for possible threats like sharks."
+    },
+    {
+      "id": 8,
+      "skill": "Compare & Contrast",
+      "question": "What do sea otters and Alpine swifts have in common regarding their sleeping habits?",
+      "options": [
+        "Both sleep with only one half of their brain at a time.",
+        "Both choose sleeping locations that keep them safer from land predators.",
+        "Both sleep for less than thirty minutes every day.",
+        "Both hold onto other members of their group while resting."
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Compare why sea otters prefer the water (Paragraph 3) and why Alpine swifts stay in the sky (Paragraph 5).",
+        "zh": "提示：比較海獺喜歡待在水裡睡覺（第三段）與高山雨燕留在空中睡覺（第五段）的共同原因。"
+      },
+      "explanation": "Sea otters sleep in the water because they are 'much safer in the water' than on land, and Alpine swifts sleep in the sky so they won't be caught by wild animals on land."
+    }
+  ]
+}

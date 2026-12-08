@@ -1,0 +1,114 @@
+name: Build, Verify, and Deploy Combined Astro Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Configure GitHub Pages
+        id: pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Validate quiz JSON data
+        run: npm run validate:data
+
+      - name: Run Astro and TypeScript checks
+        run: npx astro check
+
+      - name: Build Astro site
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+        run: npm run build
+
+      - name: Verify generated HTML pages
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          test -s "dist/index.html"
+          test -s "dist/topic-01/index.html"
+          test -s "dist/topic-02/index.html"
+
+          topic1_files=(src/data/topic-01/quiz-*.json)
+          if [ "${#topic1_files[@]}" -eq 0 ]; then
+            echo "No quiz data files found in src/data/topic-01/" >&2
+            exit 1
+          fi
+          for data_file in "${topic1_files[@]}"; do
+            slug=$(basename "$data_file" .json)
+            html_file="dist/topic-01/quizzes/${slug}/index.html"
+            test -s "$html_file"
+          done
+
+          topic2_files=(src/data/topic-02/quizzes/*.json)
+          if [ "${#topic2_files[@]}" -eq 0 ]; then
+            echo "No quiz data files found in src/data/topic-02/quizzes/" >&2
+            exit 1
+          fi
+          for data_file in "${topic2_files[@]}"; do
+            slug=$(basename "$data_file" .json)
+            html_file="dist/topic-02/quizzes/${slug}/index.html"
+            test -s "$html_file"
+          done
+
+          echo "Verified root hub, topic-01 (${#topic1_files[@]} quizzes), and topic-02 (${#topic2_files[@]} quizzes)."
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: astro-dist
+          path: dist/
+          if-no-files-found: error
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

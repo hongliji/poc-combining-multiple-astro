@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import HubLayout from '../layouts/HubLayout.astro';
+import type { QuizData as Topic01QuizData } from './topic-01/quizzes/[slug].astro';
+
+const topic01Modules = import.meta.glob<{ default: Topic01QuizData }>('../data/topic-01/quiz-*.json', {
+  eager: true,
+});
+
+const topic01Quizzes = Object.values(topic01Modules)
+  .map((mod) => mod.default)
+  .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
+
+const topic02Quizzes = (await getCollection('topic02Quizzes')).sort((a, b) =>
+  a.id.localeCompare(b.id, undefined, { numeric: true })
+);
+
+const topic01QuestionCount = topic01Quizzes.reduce((sum, quiz) => sum + quiz.questions.length, 0);
+const topic02QuestionCount = topic02Quizzes.reduce(
+  (sum, entry) => sum + entry.data.questions.length,
+  0
+);
+const totalQuizzes = topic01Quizzes.length + topic02Quizzes.length;
+const totalQuestions = topic01QuestionCount + topic02QuestionCount;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<HubLayout
+  title="英語互動學習總覽 | Study Games & Quiz Hub"
+  heading="英語互動學習總覽"
+  subtitle="English Study Games & Interactive Quiz Hub"
+  description="Browse Topic 01 (Vocabulary Fill-in Quizzes) and Topic 02 (Multiple-Choice Reading Comprehension Quizzes) in one unified Astro study website."
+  footerText="多作答、多練習，累積字彙與閱讀理解實力 • Practice daily to build vocabulary and reading comprehension skills."
+>
+  <div
+    slot="header-right"
+    class="flex items-center gap-4 bg-indigo-700/60 px-4 py-2 rounded-xl backdrop-blur-sm border border-indigo-500/30"
+  >
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">主題 Topics</div>
+      <div class="text-lg font-bold leading-tight">2</div>
+    </div>
+    <div class="w-px h-7 bg-indigo-400/40" aria-hidden="true"></div>
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">測驗 Quizzes</div>
+      <div class="text-lg font-bold leading-tight">{totalQuizzes}</div>
+    </div>
+    <div class="w-px h-7 bg-indigo-400/40" aria-hidden="true"></div>
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">題目 Questions</div>
+      <div class="text-lg font-bold leading-tight">{totalQuestions}</div>
+    </div>
+  </div>
+
+  <!-- Overview Banner -->
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="font-semibold text-slate-900 text-lg flex items-center gap-2">
+        <i class="fa-solid fa-layer-group text-indigo-500"></i> 學習主題總覽 / Study Topics Overview
+      </h2>
+      <p class="text-sm text-slate-600 mt-1">
+        選擇下方任一主題開始練習：包含字彙填充測驗與閱讀理解選擇題。
+      </p>
+      <p class="text-xs text-slate-500 mt-0.5">
+        Choose a topic below to practice vocabulary fill-in-the-blank sets or interactive reading comprehension quizzes.
+      </p>
+    </div>
+    <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-semibold shrink-0">
+      2 Topics · {totalQuizzes} Quizzes
+    </span>
+  </div>
+
+  <!-- Topics Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Topic 01 Card -->
+    <article class="flex flex-col bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-400 hover:shadow-md transition">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold">
+          <i class="fa-solid fa-pen-to-square"></i> Topic 01
+        </span>
+        <span class="text-xs font-medium text-slate-500">
+          {topic01Quizzes.length} Quizzes · {topic01QuestionCount} Questions
+        </span>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-900">
+        龍騰英語高一上學期字彙練習
+      </h3>
+      <p class="text-xs font-semibold text-indigo-600 mt-0.5">
+        Vocabulary Fill-in-the-Blank Practice
+      </p>
+
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+        根據開頭與結尾字母線索，在句子空格填入正確英語單字並注意時態變化，附中文提示與即時評分。
+      </p>
+      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+        Fill in the blanks using letter clues, interactive Chinese hints, and instant answer checking.
+      </p>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex-grow">
+        <div class="text-xs font-semibold text-slate-500 mb-2">
+          包含單元 / Included Sets
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          {
+            topic01Quizzes.map((quiz, index) => (
+              <a
+                href={`${base}topic-01/quizzes/${quiz.slug}/`}
+                class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-medium transition"
+              >
+                Set {String(index + 1).padStart(2, '0')} ({quiz.questions.length}Q)
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <a
+          href={`${base}topic-01/`}
+          class="w-full px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <span>進入 Topic 01 / Open Topic 01</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </article>
+
+    <!-- Topic 02 Card -->
+    <article class="flex flex-col bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-400 hover:shadow-md transition">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold">
+          <i class="fa-solid fa-book-open"></i> Topic 02
+        </span>
+        <span class="text-xs font-medium text-slate-500">
+          {topic02Quizzes.length} Quizzes · {topic02QuestionCount} Questions
+        </span>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-900">
+        Multi-Choice Quiz Library
+      </h3>
+      <p class="text-xs font-semibold text-indigo-600 mt-0.5">
+        高中英語閱讀理解選擇題練習
+      </p>
+
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+        Read full English passages, answer multiple-choice comprehension questions with bilingual reading clues, and review detailed explanations.
+      </p>
+      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+        提供可收合閱讀文章、中英雙語閱讀提示、完整答題解析與分數統計總結。
+      </p>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex-grow">
+        <div class="text-xs font-semibold text-slate-500 mb-2">
+          包含測驗 / Included Quizzes
+        </div>
+        <div class="space-y-2">
+          {
+            topic02Quizzes.map((entry) => (
+              <a
+                href={`${base}topic-02/quizzes/${entry.id}/`}
+                class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-100 hover:border-indigo-200 text-xs transition"
+              >
+                <span class="font-semibold text-slate-700">{entry.data.title}</span>
+                <span class="text-slate-500 shrink-0">{entry.data.questions.length}Q</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <a
+          href={`${base}topic-02/`}
+          class="w-full px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2"
+        >
+          <span>進入 Topic 02 / Open Topic 02</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </article>
+  </div>
+</HubLayout>

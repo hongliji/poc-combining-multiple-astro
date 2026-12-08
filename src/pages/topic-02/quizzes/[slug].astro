@@ -1,0 +1,54 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import QuizLayout from '../../../layouts/QuizLayout.astro';
+import QuizApp from '../../../components/topic-02/QuizApp.astro';
+
+export async function getStaticPaths() {
+  const quizzes = await getCollection('topic02Quizzes');
+  return quizzes.map((quiz) => ({
+    params: { slug: quiz.id },
+    props: { quiz },
+  }));
+}
+
+interface Props {
+  quiz: CollectionEntry<'topic02Quizzes'>;
+}
+
+const { quiz } = Astro.props;
+const totalQuestions = quiz.data.questions.length;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<QuizLayout
+  title={`${quiz.data.title} - ${quiz.data.headerTitle}`}
+  heading={quiz.data.headerTitle}
+  subtitle={quiz.data.subtitle}
+  description={quiz.data.description}
+  footerText={quiz.data.footerText}
+  backHref={`${base}topic-02/`}
+  backLabel="All Quizzes"
+  iconClass="fa-solid fa-book-open"
+>
+  <div
+    slot="header-right"
+    class="flex items-center gap-4 bg-indigo-700/60 px-4 py-2 rounded-xl backdrop-blur-sm border border-indigo-500/30"
+  >
+    <div class="text-right">
+      <div class="text-xs text-indigo-200">Answered</div>
+      <div class="text-lg font-bold leading-tight" id="header-answered">0 / {totalQuestions}</div>
+    </div>
+    <div class="w-px h-7 bg-indigo-400/40" aria-hidden="true"></div>
+    <div class="flex items-center gap-2">
+      <i class="fa-solid fa-trophy text-amber-300 text-lg"></i>
+      <div class="text-right">
+        <div class="text-xs text-indigo-200">Score</div>
+        <div class="text-lg font-bold leading-tight" id="header-score">—</div>
+      </div>
+    </div>
+  </div>
+
+  <QuizApp quiz={quiz.data} />
+</QuizLayout>

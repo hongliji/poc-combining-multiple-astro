@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  heading: string;
+  subtitle: string;
+  footerText: string;
+  description?: string;
+  backHref?: string;
+  backLabel?: string;
+  iconClass?: string;
+}
+
+const {
+  title,
+  heading,
+  subtitle,
+  footerText,
+  description,
+  backHref,
+  backLabel,
+  iconClass = 'fa-solid fa-graduation-cap',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {description && <meta name="description" content={description} />}
+  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  <title>{title}</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+  <header class="bg-indigo-600 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="w-full md:w-auto">
+        {
+          backHref && backLabel && (
+            <a
+              href={backHref}
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-100 hover:text-white mb-2 transition"
+            >
+              <i class="fa-solid fa-arrow-left text-[11px]"></i>
+              <span>{backLabel}</span>
+            </a>
+          )
+        }
+        <h1 class="text-2xl font-bold flex items-center gap-2">
+          <i class={iconClass}></i>
+          {heading}
+        </h1>
+        <p class="text-indigo-100 text-sm mt-1">{subtitle}</p>
+      </div>
+      <slot name="header-right" />
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-8 w-full flex-grow">
+    <slot />
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 text-center py-4 text-xs text-slate-500">
+    {footerText}
+  </footer>
+</body>
+</html>

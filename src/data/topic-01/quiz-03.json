@@ -1,0 +1,65 @@
+{
+  "slug": "quiz-03",
+  "title": "龍騰英語高一上學期第七課字彙練習，(Set 03)",
+  "heading": "龍騰英語高一上學期第七課字彙練習，(Set 03)",
+  "subtitle": "英語字彙填充題練習",
+  "footerText": "多作答、多練習，讓課文用到的英語單字加深印象。",
+  "questions": [
+  {
+    "id": 15,
+    "clue": "d________e",
+    "answer": "dazzle",
+    "sentenceBefore": "The bright stage lights and fast choreography seemed to ",
+    "sentenceAfter": " the audience from the very first song.",
+    "hint": "動詞「使目眩、使讚嘆」，不定詞 to 之後用原形動詞。"
+  },
+  {
+    "id": 16,
+    "clue": "p________l",
+    "answer": "potential",
+    "sentenceBefore": "Every student has hidden ",
+    "sentenceAfter": " waiting to be discovered through effort and curiosity.",
+    "hint": "名詞「潛力、潛能」，形容詞 hidden 修飾名詞 potential。"
+  },
+  {
+    "id": 17,
+    "clue": "p________l",
+    "answer": "potential",
+    "sentenceBefore": "Renewable solar energy has ",
+    "sentenceAfter": " benefits for reducing carbon emissions in sunny regions.",
+    "hint": "形容詞「潛在的」，修飾後方名詞 benefits。"
+  },
+  {
+    "id": 18,
+    "clue": "s________m",
+    "answer": "scream",
+    "sentenceBefore": "A sudden ",
+    "sentenceAfter": " echoed down the hallway when the lights went out during the storm.",
+    "hint": "名詞「尖叫聲」，由不定冠詞 A 與形容詞 sudden 修飾。"
+  },
+  {
+    "id": 19,
+    "clue": "s________m",
+    "answer": "scream",
+    "sentenceBefore": "Fans began to ",
+    "sentenceAfter": " with excitement as the singer stepped onto the stage.",
+    "hint": "不及物動詞「尖叫」，不定詞 to 之後用原形動詞。"
+  },
+  {
+    "id": 20,
+    "clue": "d________y",
+    "answer": "dizzy",
+    "sentenceBefore": "Standing on the glass skywalk made her feel a little ",
+    "sentenceAfter": " as she looked straight down.",
+    "hint": "形容詞「頭暈的、暈眩的」，用於 feel + 形容詞 結構。"
+  },
+  {
+    "id": 21,
+    "clue": "o________s",
+    "answer": "overseas",
+    "sentenceBefore": "Many graduates decide to study ",
+    "sentenceAfter": " to experience different cultures and teaching methods.",
+    "hint": "副詞「在海外、往國外」，修飾動詞 study，表示地點／方向。"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "quiz-01",
+  "title": "龍騰英語高一上學期第七課字彙練習，(Set 01)",
+  "heading": "龍騰英語高一上學期第七課字彙練習，(Set 01)",
+  "subtitle": "英語字彙填充題練習",
+  "footerText": "多作答、多練習，讓課文用到的英語單字加深印象。",
+  "questions": [
+  {
+    "id": 1,
+    "clue": "t________h",
+    "answer": "triumph",
+    "sentenceBefore": "After years of grueling training, the young violinist finally achieved a major musical ",
+    "sentenceAfter": " on the international stage.",
+    "hint": "名詞「勝利、成功、成就」，指經歷困難後取得的重大成功。"
+  },
+  {
+    "id": 2,
+    "clue": "a________y",
+    "answer": "apply",
+    "sentenceBefore": "You need to ",
+    "sentenceAfter": " for the exchange program before the end of this month if you want to join next semester.",
+    "hint": "動詞「申請」，常用搭配為 apply for + 申請項目。"
+  },
+  {
+    "id": 3,
+    "clue": "a________n",
+    "answer": "application",
+    "sentenceBefore": "Please submit your completed ",
+    "sentenceAfter": " along with your high school transcript and recommendation letters.",
+    "hint": "名詞「申請、申請書」，由 apply 轉變而來，句中作 your 的受詞。"
+  },
+  {
+    "id": 4,
+    "clue": "a________t",
+    "answer": "applicant",
+    "sentenceBefore": "Every ",
+    "sentenceAfter": " must pass a short English oral interview before being invited to the final selection camp.",
+    "hint": "名詞「申請人」，指提出申請的人。"
+  },
+  {
+    "id": 5,
+    "clue": "i________t",
+    "answer": "instrument",
+    "sentenceBefore": "Learning to play a musical ",
+    "sentenceAfter": ", such as the cello or piano, requires daily patience and focus.",
+    "hint": "名詞「樂器；器具」，此處指大提琴或鋼琴等樂器。"
+  },
+  {
+    "id": 6,
+    "clue": "s________w",
+    "answer": "somehow",
+    "sentenceBefore": "Although the heavy rain delayed the bus, we ",
+    "sentenceAfter": " managed to arrive at the station just in time.",
+    "hint": "副詞「不知怎地、設法」，表示在不利條件下仍成功做到某事。"
+  },
+  {
+    "id": 7,
+    "clue": "b________y",
+    "answer": "barely",
+    "sentenceBefore": "Because he stayed up until 3 a.m. reviewing notes, he could ",
+    "sentenceAfter": " keep his eyes open during the morning lecture.",
+    "hint": "副詞「幾乎不、勉強」，強調程度微弱（幾乎撐不住眼皮）。"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+  "title": "Living Light in the Deep Sea",
+  "headerTitle": "Reading Comprehension Quiz",
+  "subtitle": "Topic: Deep-Sea Bioluminescence (High School English)",
+  "level": "High School English",
+  "description": "Discover how anglerfish, vampire squids, and tiny ocean plankton produce their own light to hunt, hide, and survive in total darkness.",
+  "footerText": "High School English Reading Comprehension • Self-Contained Interactive Practice",
+  "passage": {
+    "badge": "Reading Text",
+    "title": "How Ocean Creatures Use Bioluminescence",
+    "paragraphs": [
+      "Far beneath the sunlit surface of the ocean lies a world of almost complete darkness. Below two hundred meters, very little sunlight reaches the water, and below one thousand meters, none arrives at all. Yet this dark zone is surprisingly full of light. More than three-quarters of deep-sea animals can produce their own glow through a natural chemical reaction called bioluminescence.",
+      "Bioluminescence occurs when a light-emitting molecule called luciferin reacts with oxygen inside an organism’s body. Unlike an ordinary household light bulb, which wastes most of its energy as heat, this biological reaction releases almost pure light. Because it produces virtually no heat, scientists often refer to bioluminescence as 'cold light.'",
+      "For many deep-sea predators, living light is an effective hunting tool. The deep-sea anglerfish, for instance, carries a glowing rod that extends from its forehead like a miniature fishing pole. The tip of this rod is filled with glowing bacteria. Curious smaller fish swim close to investigate the bright lure in the darkness, only to be swallowed in an instant by the anglerfish’s huge jaws.",
+      "Other sea creatures rely on light for defense rather than attack. When threatened by a predator, the vampire squid does not spray dark ink like shallow-water squids do—black ink would be invisible in the pitch-black depths. Instead, it releases a glowing cloud of sticky mucus filled with tiny blue sparks. This bright burst startles and confuses the attacker, giving the squid precious seconds to slip away.",
+      "Surprisingly, light can even be used as camouflage. Hatchetfish and certain lanternfish have rows of light-producing organs along their bellies. By matching the faint blue light filtering down from the ocean surface above, they erase their own dark silhouettes. Predators swimming below look upward and see only a seamless patch of dim light, allowing the fish to vanish in plain sight.",
+      "Whether used to attract prey, startle enemies, or hide from view, bioluminescence has become one of nature’s most versatile survival tools. Studying these glowing ocean dwellers not only reveals the ingenuity of marine life, but also inspires scientists to develop new medical imaging techniques and energy-efficient lighting."
+    ]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "skill": "Main Idea",
+      "question": "What is the main purpose of this passage?",
+      "options": [
+        "To argue that deep-sea fishing threatens glowing ocean species",
+        "To explain how deep-sea animals produce light and use it for survival",
+        "To compare ocean sunlight levels across different seasons of the year",
+        "To describe how engineers invented the first household light bulb"
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Think about the overall topic covered from Paragraph 1 through the concluding paragraph.",
+        "zh": "提示：統整第一段到最後一段的主旨，思考文章主要在介紹深海生物的哪一種能力與用途。"
+      },
+      "explanation": "The passage explains what bioluminescence is (cold light from a chemical reaction) and illustrates how marine animals use it for hunting, defense, and camouflage."
+    },
+    {
+      "id": 2,
+      "skill": "Specific Detail",
+      "question": "Why do scientists call bioluminescence 'cold light'?",
+      "options": [
+        "It can only occur in freezing polar ocean waters.",
+        "It turns surrounding seawater colder during the chemical reaction.",
+        "It generates almost pure light while producing virtually no heat.",
+        "It only glows when the sun sets and temperatures drop."
+      ],
+      "correctIndex": 2,
+      "hint": {
+        "en": "Look at Paragraph 2 where bioluminescence is compared to an ordinary household light bulb.",
+        "zh": "提示：請閱讀第二段中將生物發光與一般家用燈泡做比較的句子。"
+      },
+      "explanation": "Paragraph 2 explains that unlike household bulbs that waste energy as heat, bioluminescence releases almost pure light and produces virtually no heat."
+    },
+    {
+      "id": 3,
+      "skill": "Specific Detail",
+      "question": "What actually creates the glow at the tip of a deep-sea anglerfish’s forehead rod?",
+      "options": [
+        "Reflected moonlight from the ocean surface",
+        "Glowing bacteria living inside the tip of the rod",
+        "Tiny sparks of sticky mucus sprayed from its mouth",
+        "Shiny scales that reflect light from passing fish"
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Read the third sentence of Paragraph 3 carefully.",
+        "zh": "提示：請仔細查看第三段第三句，找出鮟鱇魚發光釣竿前端裡裝了什麼。"
+      },
+      "explanation": "Paragraph 3 states that the tip of the anglerfish's rod is filled with glowing bacteria, which act as a bright lure for smaller fish."
+    },
+    {
+      "id": 4,
+      "skill": "Cause & Effect",
+      "question": "Why does the vampire squid release a glowing cloud instead of black ink?",
+      "options": [
+        "Vampire squids are unable to swim quickly enough to escape ink clouds.",
+        "Black ink would not be visible in the pitch-black deep sea.",
+        "Glowing mucus permanently blinds every predator in the ocean.",
+        "Black ink freezes immediately below one thousand meters."
+      ],
+      "correctIndex": 1,
+      "hint": {
+        "en": "Check Paragraph 4 for the contrast between shallow-water squids and the vampire squid.",
+        "zh": "提示：請參考第四段，看看文章為何說淺海烏賊用的黑墨汁在深海裡沒有用。"
+      },
+      "explanation": "Paragraph 4 notes that black ink would be invisible in the pitch-black depths, so the vampire squid uses a glowing cloud of sparks to startle and confuse attackers."
+    },
+    {
+      "id": 5,
+      "skill": "Vocabulary in Context",
+      "question": "In Paragraph 5, the phrase 'erase their own dark silhouettes' means hatchetfish ________.",
+      "options": [
+        "change their body color to bright red",
+        "swim rapidly in circles to blur their shape",
+        "hide their dark outlines against the faint light from above",
+        "cover their bellies with sand from the ocean floor"
+      ],
+      "correctIndex": 2,
+      "hint": {
+        "en": "Read the next sentence in Paragraph 5 about what predators swimming below see when they look upward.",
+        "zh": "提示：請讀第五段的下一句，看看從下方往上看去的掠食者會看到什麼景象。"
+      },
+      "explanation": "By emitting faint blue light from their bellies to match the dim light from above, hatchetfish eliminate their dark outlines (silhouettes) when viewed from below."
+    },
+    {
+      "id": 6,
+      "skill": "Inference",
+      "question": "What can be inferred about the depth zone between 200 and 1,000 meters where hatchetfish use belly-light camouflage?",
+      "options": [
+        "Some faint light from the surface still reaches that zone.",
+        "No predators live anywhere below 200 meters.",
+        "Sunlight is brighter there than at the ocean surface.",
+        "Bioluminescence cannot function in that part of the ocean."
+      ],
+      "correctIndex": 0,
+      "hint": {
+        "en": "Connect Paragraph 1's depth facts with Paragraph 5's explanation of matching faint surface light.",
+        "zh": "提示：將第一段提到的陽光深度資訊與第五段「配合上方微弱藍光」的偽裝方式連結起來推論。"
+      },
+      "explanation": "Hatchetfish match 'faint blue light filtering down from the ocean surface above,' which implies they inhabit waters where dim sunlight still penetrates (between 200 and 1,000 meters)."
+    }
+  ]
+}
