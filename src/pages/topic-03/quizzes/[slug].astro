@@ -1,0 +1,286 @@
+---
+import QuizLayout from '../../../layouts/QuizLayout.astro';
+
+export interface QuestionItem {
+  id: number;
+  clue: string;
+  answer: string;
+  sentenceBefore: string;
+  sentenceAfter: string;
+  hint: string;
+}
+
+export interface QuizData {
+  slug: string;
+  title: string;
+  heading: string;
+  subtitle: string;
+  footerText: string;
+  questions: QuestionItem[];
+}
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob<{ default: QuizData }>('../../../data/topic-01/quiz-*.json', {
+    eager: true,
+  });
+
+  return Object.values(modules)
+    .map((mod) => mod.default)
+    .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }))
+    .map((quiz) => ({
+      params: { slug: quiz.slug },
+      props: { quiz },
+    }));
+}
+
+interface Props {
+  quiz: QuizData;
+}
+
+const { quiz } = Astro.props;
+const totalQuestions = quiz.questions.length;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<QuizLayout
+  title={quiz.title}
+  heading={quiz.heading}
+  subtitle={quiz.subtitle}
+  footerText={quiz.footerText}
+  backHref={`${base}topic-01/`}
+  backLabel="返回字彙練習列表"
+  initialScore={`0 / ${totalQuestions}`}
+>
+  <!-- Instructions & Control Bar -->
+  <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <h2 class="font-semibold text-slate-900 text-lg flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-indigo-500"></i> 填充題，如何作答
+      </h2>
+      <p class="text-sm text-slate-600 mt-1">
+        根據開頭、結尾的字母，在空格處填入正確的英語單字，記得調整時態。
+      </p>
+    </div>
+    <div class="flex items-center gap-3 w-full sm:w-auto">
+      <button
+        id="btn-check-all"
+        type="button"
+        class="flex-1 sm:flex-initial px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <i class="fa-solid fa-check"></i> 開始評分
+      </button>
+      <button
+        id="btn-reset"
+        type="button"
+        class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <i class="fa-solid fa-rotate-right"></i> 清除重來
+      </button>
+    </div>
+  </div>
+
+  <!-- Questions List -->
+  <div class="space-y-6" id="questions-container">
+    <!-- Questions will be injected dynamically -->
+  </div>
+
+  <!-- Score Summary Banner -->
+  <div id="summary-card" class="hidden mt-8 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl font-bold">
+          <i class="fa-solid fa-star text-amber-300"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold" id="summary-title">Great Job!</h3>
+          <p class="text-indigo-100 text-sm mt-1" id="summary-text">
+            You got {totalQuestions} out of {totalQuestions} questions correct.
+          </p>
+        </div>
+      </div>
+      <button
+        id="btn-restart-summary"
+        type="button"
+        class="px-6 py-3 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold rounded-xl shadow transition cursor-pointer"
+      >
+        再試一次
+      </button>
+    </div>
+  </div>
+</QuizLayout>
+
+<script define:vars={{ questionsData: quiz.questions }}>
+  let state = {
+    answers: {},
+    submitted: false,
+  };
+
+  const container = document.getElementById('questions-container');
+  const scoreDisplay = document.getElementById('score-display');
+  const btnCheckAll = document.getElementById('btn-check-all');
+  const btnReset = document.getElementById('btn-reset');
+  const summaryCard = document.getElementById('summary-card');
+  const summaryTitle = document.getElementById('summary-title');
+  const summaryText = document.getElementById('summary-text');
+  const btnRestartSummary = document.getElementById('btn-restart-summary');
+
+  function renderQuestions() {
+    container.innerHTML = questionsData
+      .map(
+        (q, index) => `
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 transition hover:shadow-md" id="card-${q.id}">
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 text-xs font-bold">
+                ${index + 1}
+              </span>
+              <button type="button" onclick="toggleHint(${q.id})" class="text-xs text-slate-400 hover:text-indigo-600 transition flex items-center gap-1 cursor-pointer">
+                <i class="fa-regular fa-lightbulb"></i> <span id="hint-btn-text-${q.id}">提示</span>
+              </button>
+            </div>
+
+            <div class="text-slate-700 leading-relaxed font-medium text-base sm:text-lg">
+              ${q.sentenceBefore}
+              <span class="inline-block relative">
+                <input
+                  type="text"
+                  id="input-${q.id}"
+                  placeholder="${q.clue}"
+                  oninput="handleInput(${q.id}, this.value)"
+                  onkeydown="handleKeyDown(event, ${q.id})"
+                  class="w-36 sm:w-44 px-3 py-1 bg-slate-100 border-2 border-slate-300 rounded-lg text-center font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white transition text-sm sm:text-base"
+                  autocomplete="off"
+                />
+              </span>
+              ${q.sentenceAfter}
+            </div>
+
+            <div id="hint-${q.id}" class="hidden mt-3 p-3 bg-amber-50 text-amber-800 text-xs sm:text-sm rounded-xl border border-amber-200/60 flex items-start gap-2">
+              <i class="fa-solid fa-circle-info text-amber-500 mt-0.5"></i>
+              <div>${q.hint}</div>
+            </div>
+
+            <div id="feedback-${q.id}" class="mt-3 text-xs sm:text-sm font-medium flex items-center gap-2 hidden"></div>
+          </div>
+        `
+      )
+      .join('');
+    updateScore();
+  }
+
+  window.handleInput = function (id, val) {
+    state.answers[id] = val;
+    const input = document.getElementById(`input-${id}`);
+    const feedback = document.getElementById(`feedback-${id}`);
+
+    input.classList.remove('correct-input', 'incorrect-input');
+    feedback.classList.add('hidden');
+    updateScore();
+  };
+
+  window.handleKeyDown = function (e, id) {
+    if (e.key === 'Enter') {
+      checkSingleQuestion(id);
+    }
+  };
+
+  window.toggleHint = function (id) {
+    const hintBox = document.getElementById(`hint-${id}`);
+    const hintBtnText = document.getElementById(`hint-btn-text-${id}`);
+    if (hintBox.classList.contains('hidden')) {
+      hintBox.classList.remove('hidden');
+      hintBtnText.innerText = '隱藏提示';
+    } else {
+      hintBox.classList.add('hidden');
+      hintBtnText.innerText = '提示';
+    }
+  };
+
+  function checkSingleQuestion(id) {
+    const q = questionsData.find((item) => item.id === id);
+    const userVal = (state.answers[id] || '').trim().toLowerCase();
+    const input = document.getElementById(`input-${id}`);
+    const feedback = document.getElementById(`feedback-${id}`);
+
+    if (!userVal) return;
+
+    if (userVal === q.answer.toLowerCase()) {
+      input.classList.remove('incorrect-input');
+      input.classList.add('correct-input');
+      feedback.className = 'mt-3 text-xs sm:text-sm font-medium text-emerald-600 flex items-center gap-1.5';
+      feedback.innerHTML = `<i class="fa-solid fa-circle-check"></i> Correct!`;
+    } else {
+      input.classList.remove('correct-input');
+      input.classList.add('incorrect-input');
+      feedback.className = 'mt-3 text-xs sm:text-sm font-medium text-rose-600 flex items-center gap-1.5';
+      feedback.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Incorrect. Correct word: <span class="font-bold underline">${q.answer}</span>`;
+    }
+    feedback.classList.remove('hidden');
+    updateScore();
+  }
+
+  function updateScore() {
+    let correctCount = 0;
+    questionsData.forEach((q) => {
+      const userVal = (state.answers[q.id] || '').trim().toLowerCase();
+      if (userVal === q.answer.toLowerCase()) {
+        correctCount++;
+      }
+    });
+    if (scoreDisplay) {
+      scoreDisplay.innerText = `${correctCount} / ${questionsData.length}`;
+    }
+    return correctCount;
+  }
+
+  function checkAll() {
+    questionsData.forEach((q) => {
+      checkSingleQuestion(q.id);
+    });
+
+    const score = updateScore();
+    summaryCard.classList.remove('hidden');
+    if (score === questionsData.length) {
+      summaryTitle.innerText = '滿分喔! 🎉';
+      summaryText.innerText = `太厲害了! 總共${questionsData.length}題，你全對了!`;
+    } else if (score >= Math.ceil(questionsData.length / 2)) {
+      summaryTitle.innerText = '很不錯! 👍';
+      summaryText.innerText = `你答對了${score}題，總共有${questionsData.length}題。檢查一下答錯的地方，再試一次!`;
+    } else {
+      summaryTitle.innerText = '繼續努力! 💪';
+      summaryText.innerText = `你答對了${score}題，總共有${questionsData.length}題。點開"提示"，裡面有各單字的說明。 然後再試一次!`;
+    }
+
+    summaryCard.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    state.answers = {};
+    state.submitted = false;
+    questionsData.forEach((q) => {
+      const input = document.getElementById(`input-${q.id}`);
+      const feedback = document.getElementById(`feedback-${q.id}`);
+      const hintBox = document.getElementById(`hint-${q.id}`);
+      const hintBtnText = document.getElementById(`hint-btn-text-${q.id}`);
+
+      if (input) {
+        input.value = '';
+        input.classList.remove('correct-input', 'incorrect-input');
+      }
+      if (feedback) feedback.classList.add('hidden');
+      if (hintBox) hintBox.classList.add('hidden');
+      if (hintBtnText) hintBtnText.innerText = '提示';
+    });
+
+    summaryCard.classList.add('hidden');
+    updateScore();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  btnCheckAll.addEventListener('click', checkAll);
+  btnReset.addEventListener('click', resetQuiz);
+  btnRestartSummary.addEventListener('click', resetQuiz);
+
+  renderQuestions();
+</script>
