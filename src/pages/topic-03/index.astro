@@ -2,7 +2,7 @@
 import HubLayout from '../../layouts/HubLayout.astro';
 import type { QuizData } from './quizzes/[slug].astro';
 
-const modules = import.meta.glob<{ default: QuizData }>('../../data/topic-01/quiz-*.json', {
+const modules = import.meta.glob<{ default: QuizData }>('../../data/topic-03/quiz-*.json', {
   eager: true,
 });
 
@@ -43,7 +43,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
     {
       quizzes.map((quiz, index) => (
         <a
-          href={`${base}topic-01/quizzes/${quiz.slug}/`}
+          href={`${base}topic-03/quizzes/${quiz.slug}/`}
           class="group block bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-indigo-400 hover:shadow-md transition"
         >
           <div class="flex items-center justify-between gap-2 mb-3">
