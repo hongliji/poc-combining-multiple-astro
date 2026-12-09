@@ -8,7 +8,7 @@ const topic01Modules = import.meta.glob<{ default: Topic01QuizData }>('../data/t
   eager: true,
 });
 
-const topic03Modules = import.meta.glob<{ default: Topic01QuizData }>('../data/topic-03/quiz-*.json', {
+const topic03Modules = import.meta.glob<{ default: Topic03QuizData }>('../data/topic-03/quiz-*.json', {
   eager: true,
 });
 
@@ -16,7 +16,7 @@ const topic01Quizzes = Object.values(topic01Modules)
   .map((mod) => mod.default)
   .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
 
-const topic03Quizzes = Object.values(topic01Modules)
+const topic03Quizzes = Object.values(topic03Modules)
   .map((mod) => mod.default)
   .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
 
