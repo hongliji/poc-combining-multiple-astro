@@ -1,0 +1,65 @@
+{
+  "slug": "quiz-05",
+  "title": "龍騰英語高一上學期第七課字彙練習，(Set 05)",
+  "heading": "龍騰英語高一上學期第七課字彙練習，(Set 05)",
+  "subtitle": "英語字彙填充題練習",
+  "footerText": "多作答、多練習，讓課文用到的英語單字加深印象。",
+  "questions": [
+  {
+    "id": 29,
+    "clue": "t__s o_f",
+    "answer": "tons of",
+    "sentenceBefore": "Before the final exam, our teacher gave us ",
+    "sentenceAfter": " practice worksheets to help us review key grammar points.",
+    "hint": "片語「大量的、許多的」，可修飾可數或不可數名詞。"
+  },
+  {
+    "id": 30,
+    "clue": "l__k f__r",
+    "answer": "look for",
+    "sentenceBefore": "Volunteers spent the whole afternoon helping the elderly woman ",
+    "sentenceAfter": " her missing house keys in the park.",
+    "hint": "片語「尋找」，用於 help + 受詞 + (to) V 結構中。"
+  },
+  {
+    "id": 31,
+    "clue": "m__e a l____g",
+    "answer": "make a living",
+    "sentenceBefore": "Many street performers in the city center ",
+    "sentenceAfter": " by playing music and painting portraits for tourists.",
+    "hint": "片語「謀生、維持生計」，常見搭配為 make a living by + V-ing。"
+  },
+  {
+    "id": 32,
+    "clue": "l__k f_____d t_o",
+    "answer": "look forward to",
+    "sentenceBefore": "All the students ",
+    "sentenceAfter": " visiting the science museum next Friday after finishing their midterm tests.",
+    "hint": "片語「期待、盼望」，注意其中的 to 為介系詞，後方須接動名詞（visiting）。"
+  },
+  {
+    "id": 33,
+    "clue": "g__t c_____d a___y",
+    "answer": "get carried away",
+    "sentenceBefore": "Don't ",
+    "sentenceAfter": " when shopping online during big sales, or you will end up spending far beyond your budget.",
+    "hint": "片語「過度興奮、得意忘形、失去理智」，助動詞 Don't 之後用原形。"
+  },
+  {
+    "id": 34,
+    "clue": "c__e o__t o_f",
+    "answer": "come out of",
+    "sentenceBefore": "A wonderful new friendship can sometimes ",
+    "sentenceAfter": " a simple conversation with a stranger on a train.",
+    "hint": "片語「由……產生、從……中出現」，情態助動詞 can 之後用原形動詞。"
+  },
+  {
+    "id": 35,
+    "clue": "a_s s__n a_s",
+    "answer": "as soon as",
+    "sentenceBefore": "Please send me a text message ",
+    "sentenceAfter": " your flight lands at the airport so I can pick you up.",
+    "hint": "連接詞片語「一……就……」，引導時間副詞子句。"
+  }
+ ]
+}
